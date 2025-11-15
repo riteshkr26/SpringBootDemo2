@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+   <bean id="alien1" class="org.example.Alien" autowire="byType">
+       <!--
+       autowire="byType" → inject karega dependency ko uske class type se match karke
+       (ex: Alien ke Laptop type field me Laptop bean set ho jayega).
+
+       autowire="byName" → inject karega dependency ko property name
+       aur bean id ke naam match karke.
+
+       Purpose: manual <property> likhne ki zarurat kam ho jati hai.
+   -->
+<!--          id="alien1" class="org.example.Alien" autowire="byName"-->
+
+       <property name="age" value="21"/>
+       <property name="com" >
+           <!-- Inner Bean -->
+           <bean id="com1" class="org.example.Laptop" primary="true">
+           </bean>
+       </property>
+<!--       <property name="com" ref="com2"/>-->
+       <!--<property name="com" ref="com1"/>   -->
+
+       <!-- ✅ Setter Injection Example
+           Yahan property tag ke through Alien class ke 'age' field ko value assign kar rahe hain.
+           Matlab Spring Alien object banayega aur uske setAge(21) ko call karega. -->
+
+       <!--<property name="age" value="21"> </property> below tag is used for constructor injection -->
+<!--       <constructor-arg value="21" > </constructor-arg>-->
+<!--       <constructor-arg ref="lap" > </constructor-arg>  This occurs problem when sequentially check the parameters  -->
+
+
+<!--       <property name="lap1" ref="lap"> </property>  this tell or show refernce attribute  and also in ref if lap3 is here then it works otherwise it differentiate-->
+
+       <!--		<constructor-arg type="org.example.Laptop" ref="lap1"/>
+               <constructor-arg type="int" value="21"/>  This occurs problem when a third variable comes like salary with same type-->
+
+     <!--  	<constructor-arg index="0" ref="lap"/>
+               <constructor-arg index="2" value="21"/>
+       <constructor-arg index="1" value="21000"/>
+        This is Ideal Solution it checks through index number also checks sequence   -->
+
+
+ <!-- it also checks sequence of parameter or name to avoid this we  use @ConstructorProperties({"age","lap"})
+    <constructor-arg name="age" value="21"/>
+       <constructor-arg name="lap1" ref="lap"/>
+       <constructor-arg name="salary" value="21000"/>-->
+   </bean>
+
+
+<!--    <bean id="com1" class="org.example.Laptop" primary="true">-->
+<!--        &lt;!&ndash; primary="true" → multiple beans me se default pick &ndash;&gt;-->
+<!--    </bean>-->
+
+<!--    <bean id="com2" class="org.example.Desktop" > </bean>-->
+
+<!--    <bean id="com2" class="org.example.Laptop" lazy-init="true">-->
+<!--        &lt;!&ndash; lazy-init="true" → bean sirf jab use hoga tab banega &ndash;&gt;-->
+<!--    </bean>-->
+
+
+
+    <!--<bean
+            id="lap3" class="org.example.Laptop">
+    </bean>
+-->
+
+
+    <!-- Agar yahan scope="prototype" hota, to har baar getBean("alien1") par naya object banta,
+            aur age = 21 firse set hota. -->
+    <!-- ✅ scope="prototype"
+        → Har getBean() call par naya object banega.
+        → Matlab bar-bar nayi copy milegi.
+        → Useful jab har request ke liye fresh object chahiye.
+    <bean
+            id="alien1" class="org.example.Alien" scope="prototype">
+
+</bean> -->
+    <!-- ✅ scope="singleton"
+          → Spring sirf ek hi object banayega (per container).
+          → Jab bhi getBean() call karoge, wahi same object milega.
+          → Memory efficient hota hai (default behavior in Spring). -->
+
+
+</beans>
